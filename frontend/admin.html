@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SkyBook</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">✈ SkyBook Admin</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <section class="search-section">
+        <div class="search-card">
+
+            <h2>Add New Flight</h2>
+
+            <form id="addFlightForm">
+                <input type="text" id="flight_number" placeholder="Flight Number" required>
+                <input type="text" id="airline" placeholder="Airline" required>
+                <input type="text" id="source" placeholder="Source" required>
+                <input type="text" id="destination" placeholder="Destination" required>
+
+                <label>Departure Date and Time</label>
+                <input type="datetime-local" id="departure_time" required>
+
+                <label>Arrival Date and Time</label>
+                <input type="datetime-local" id="arrival_time" required>
+
+                <input type="number" id="total_seats" min="1" placeholder="Total Seats" required>
+                <input type="number" id="price" min="1" placeholder="Ticket Price" required>
+
+                <button type="submit">Add Flight</button>
+            </form>
+
+            <p id="adminMessage"></p>
+
+            <hr style="margin:30px 0;">
+
+            <h2>Manage Flights</h2>
+
+            <button id="loadFlights">View All Flights</button>
+
+            <div id="flightList"></div>
+
+        </div>
+    </section>
+
+    <script src="admin.js"></script>
+    <script src="logout.js"></script>
+</body>
+</html>

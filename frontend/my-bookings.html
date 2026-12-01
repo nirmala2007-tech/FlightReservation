@@ -1,0 +1,35 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings - SkyBook</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">✈ SkyBook</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="booking.html">Book Flight</a>
+            <a href="login.html">Login</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <section class="search-section">
+        <div class="search-card">
+            <h2>My Bookings</h2>
+
+            <button id="loadBookings">View My Bookings</button>
+
+            <div id="bookingResults"></div>
+        </div>
+    </section>
+
+    <script src="my-bookings.js"></script>
+    <script src="logout.js"></script>
+</body>
+</html>

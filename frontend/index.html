@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyBook - Flight Reservation System</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <h2 class="logo">✈ SkyBook</h2>
+
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="#search">Search Flights</a>
+            <a href="booking.html">Book Flight</a>
+            <a href="my-bookings.html">My Bookings</a>
+            <a href="login.html">Login</a>
+            <a href="register.html" class="nav-btn">Register</a>
+            <a href="admin.html">Admin</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Explore the World with SkyBook</h1>
+        <p>Find and book your flights easily and securely.</p>
+        <a href="#search" class="nav-btn">Search Flights</a>
+    </section>
+
+    <!-- Flight Search Section -->
+    <section class="search-section" id="search">
+
+        <div class="search-card">
+
+            <h2>Search Flights</h2>
+
+            <form id="flightSearchForm">
+
+                <input
+                    type="text"
+                    id="source"
+                    placeholder="From (e.g. Bengaluru)"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="destination"
+                    placeholder="To (e.g. Delhi)"
+                    required
+                >
+
+                <input
+                    type="date"
+                    id="date"
+                    required
+                >
+
+                <button type="submit">Search Flights</button>
+
+            </form>
+
+            <div id="flightResults"></div>
+
+        </div>
+
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+
+        <h2>Why Choose SkyBook?</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>Easy Booking</h3>
+                <p>Book your flights quickly and conveniently.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Secure Access</h3>
+                <p>Secure login and registration for users.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Manage Bookings</h3>
+                <p>View and cancel your reservations easily.</p>
+            </div>
+
+            <div class="feature-card">
+                <h3>Flight Management</h3>
+                <p>Administrators can add, update and cancel flights.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 SkyBook Flight Reservation System. All rights reserved.</p>
+        <p>Flight Reservation Management System</p>
+    </footer>
+
+    <!-- JavaScript Files -->
+    <script src="app.js"></script>
+    <script src="logout.js"></script>
+
+</body>
+</html>

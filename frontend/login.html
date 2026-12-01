@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SkyBook</title>
+    <link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <h2 class="logo">✈ SkyBook</h2>
+        <div class="nav-links">
+            <a href="index.html">Home</a>
+            <a href="register.html">Register</a>
+        </div>
+    </nav>
+
+    <section class="search-section">
+        <div class="search-card">
+            <h2>User Login</h2>
+
+            <form id="loginForm">
+                <input type="email" id="email"
+                       placeholder="Enter Email" required>
+
+                <input type="password" id="password"
+                       placeholder="Enter Password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p id="message"></p>
+
+            <p style="text-align:center; margin-top:20px;">
+                Don't have an account?
+                <a href="register.html">Register here</a>
+            </p>
+        </div>
+    </section>
+
+    <script src="login.js"></script>
+</body>
+</html>
