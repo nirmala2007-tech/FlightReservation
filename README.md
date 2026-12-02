@@ -34,6 +34,12 @@
 
 **Important:** Render must be able to reach the MySQL server over the network. A MySQL server running only on a developer's laptop is not reachable by Render or other group members. Use a hosted MySQL service and its connection details for a shared public deployment. Do not put database credentials in frontend files or GitHub.
 
+## Create an admin test account
+1. Register a normal test account through the website's Register page.
+2. In the hosted database SQL editor, open and run `database/admin_setup.sql` after replacing the placeholder with that account's email address.
+3. Log in with the same email and password. The backend reads the role from the database when issuing the JWT; the account should now have admin access.
+4. Keep the admin password private and use a dedicated test account, not a personal account.
+
 ## API smoke checks
 - `GET /` should return the backend running message.
 - `GET /api/test-db` should return `success: true` only when the configured MySQL database is reachable.
