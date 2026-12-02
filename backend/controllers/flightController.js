@@ -12,7 +12,17 @@ const normalizeCity = (value) => {
         'madras': 'chennai',
         'chennai': 'chennai',
         'calcutta': 'kolkata',
-        'kolkata': 'kolkata'
+        'kolkata': 'kolkata',
+        'cochin': 'kochi',
+        'kochi': 'kochi',
+        'panjim': 'goa',
+        'goa': 'goa',
+        'trivandrum': 'kochi',
+        'hyderabad': 'hyderabad',
+        'pune': 'pune',
+        'ahmedabad': 'ahmedabad',
+        'jaipur': 'jaipur',
+        'lucknow': 'lucknow'
     };
 
     return aliases[city] || city;
