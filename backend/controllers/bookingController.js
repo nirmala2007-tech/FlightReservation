@@ -247,7 +247,13 @@ const cancelBooking = async (req, res) => {
         });
 
     } catch (error) {
-        await connection.rollback();
+        if (connection) {
+            try {
+                await connection.rollback();
+            } catch (rollbackError) {
+                console.error('Cancel Booking Rollback Error:', rollbackError);
+            }
+        }
         console.error('Cancel Booking Error:', error);
 
         res.status(500).json({
