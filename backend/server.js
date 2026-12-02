@@ -53,7 +53,13 @@ const startServer = async () => {
              (flight_number, airline, source, destination,
               departure_time, arrival_time, total_seats,
               available_seats, price, status)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'SCHEDULED')`,
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'SCHEDULED')
+             ON DUPLICATE KEY UPDATE
+             airline = VALUES(airline), source = VALUES(source),
+             destination = VALUES(destination), departure_time = VALUES(departure_time),
+             arrival_time = VALUES(arrival_time), total_seats = VALUES(total_seats),
+             available_seats = GREATEST(available_seats, VALUES(available_seats)),
+             price = VALUES(price), status = 'SCHEDULED'`,
             [
                 'DEMO41226',
                 'SkyBook Demo Air',
