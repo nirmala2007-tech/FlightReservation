@@ -1,3 +1,7 @@
+const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:5000'
+    : 'https://flight-reservation-backend-jqmk.onrender.com';
+
 
 const adminToken = localStorage.getItem('token');
 
@@ -29,7 +33,7 @@ addFlightForm.addEventListener('submit', async function (event) {
     };
 
     try {
-        const response = await fetch('http://localhost:5000/api/flights', {
+        const response = await fetch(API_BASE_URL + '/api/flights', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -59,7 +63,7 @@ async function loadFlights() {
     flightList.textContent = 'Loading flights...';
 
     try {
-        const response = await fetch('http://localhost:5000/api/flights/all', {
+        const response = await fetch(API_BASE_URL + '/api/flights/all', {
             headers: {
                 'Authorization': `Bearer ${adminToken}`
             }
@@ -106,7 +110,7 @@ async function loadFlights() {
                 }
 
                 const result = await fetch(
-                    `http://localhost:5000/api/flights/${flight.flight_id}`,
+                    `${API_BASE_URL}/api/flights/${flight.flight_id}`,
                     {
                         method: 'PUT',
                         headers: {
@@ -132,7 +136,7 @@ async function loadFlights() {
                     if (!confirm('Cancel this flight?')) return;
 
                     const result = await fetch(
-                        `http://localhost:5000/api/flights/${flight.flight_id}/cancel`,
+                        `${API_BASE_URL}/api/flights/${flight.flight_id}/cancel`,
                         {
                             method: 'PATCH',
                             headers: {

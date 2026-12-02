@@ -126,7 +126,11 @@ const bookFlight = async (req, res) => {
 
     } catch (error) {
         if (connection) {
-            await connection.rollback();
+            try {
+                await connection.rollback();
+            } catch (rollbackError) {
+                console.error('Booking Rollback Error:', rollbackError);
+            }
         }
 
         console.error('Booking Error:', error);
@@ -185,9 +189,10 @@ const getMyBookings = async (req, res) => {
 };
 
 const cancelBooking = async (req, res) => {
-    const connection = await db.getConnection();
+    let connection;
 
     try {
+        connection = await db.getConnection();
         const user_id = req.user.user_id;
         const { booking_reference } = req.params;
 
@@ -246,7 +251,13 @@ const cancelBooking = async (req, res) => {
         });
 
     } catch (error) {
-        await connection.rollback();
+        if (connection) {
+            try {
+                await connection.rollback();
+            } catch (rollbackError) {
+                console.error('Cancel Booking Rollback Error:', rollbackError);
+            }
+        }
         console.error('Cancel Booking Error:', error);
 
         res.status(500).json({
@@ -254,7 +265,7 @@ const cancelBooking = async (req, res) => {
             message: 'Unable to cancel booking'
         });
     } finally {
-        connection.release();
+        if (connection) connection.release();
     }
 };
 

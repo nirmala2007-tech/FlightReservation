@@ -1,3 +1,7 @@
+const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:5000'
+    : 'https://flight-reservation-backend-jqmk.onrender.com';
+
 
 const token = localStorage.getItem('token');
 const loadBookingsButton = document.getElementById('loadBookings');
@@ -13,7 +17,7 @@ async function loadBookings() {
 
     try {
         const response = await fetch(
-            'http://localhost:5000/api/bookings/my-bookings',
+            API_BASE_URL + '/api/bookings/my-bookings',
             {
                 headers: {
                     'Authorization': `Bearer ${token}`
@@ -52,7 +56,7 @@ async function loadBookings() {
                     if (!confirm('Do you want to cancel this booking?')) return;
 
                     const cancelResponse = await fetch(
-                        `http://localhost:5000/api/bookings/${booking.booking_reference}/cancel`,
+                        `${API_BASE_URL}/api/bookings/${booking.booking_reference}/cancel`,
                         {
                             method: 'PATCH',
                             headers: {

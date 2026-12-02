@@ -1,3 +1,7 @@
+const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:5000'
+    : 'https://flight-reservation-backend-jqmk.onrender.com';
+
 
 const bookingForm = document.getElementById('bookingForm');
 const bookingMessage = document.getElementById('message');
@@ -29,7 +33,7 @@ bookingForm.addEventListener('submit', async function (event) {
     };
 
     try {
-        const response = await fetch('http://localhost:5000/api/bookings', {
+        const response = await fetch(API_BASE_URL + '/api/bookings', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

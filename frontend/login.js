@@ -1,3 +1,7 @@
+const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:5000'
+    : 'https://flight-reservation-backend-jqmk.onrender.com';
+
 
 const loginForm = document.getElementById('loginForm');
 const message = document.getElementById('message');
@@ -10,7 +14,7 @@ loginForm.addEventListener('submit', async function(event) {
 
     try {
         const response = await fetch(
-            'http://localhost:5000/api/auth/login',
+            API_BASE_URL + '/api/auth/login',
             {
                 method: 'POST',
                 headers: {
