@@ -1,8 +1,7 @@
 -- Run only after registering the intended administrator through the website.
+-- In Enzonic, select the provisioned database (main) in the SQL editor first.
 -- Replace the email below with that registered account's exact email address.
 -- This promotes that account; it does not create a new user or set a password.
-
-USE flight_reservation;
 
 UPDATE users
 SET role = 'ADMIN'
