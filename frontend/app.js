@@ -1,3 +1,7 @@
+const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+    ? 'http://localhost:5000'
+    : 'https://flight-reservation-backend-jqmk.onrender.com';
+
 
 const searchForm = document.getElementById('flightSearchForm');
 const results = document.getElementById('flightResults');
@@ -12,7 +16,7 @@ searchForm.addEventListener('submit', async function (event) {
     results.textContent = 'Searching flights...';
 
     try {
-        const url = `https://flight-reservation-backend-jqmk.onrender.com/api/flights/search?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}&date=${encodeURIComponent(date)}`;
+        const url = `${API_BASE_URL}/api/flights/search?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}&date=${encodeURIComponent(date)}`;
 
         const response = await fetch(url);
         const data = await response.json();
