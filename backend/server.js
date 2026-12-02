@@ -44,6 +44,42 @@ app.get('/api/test-db', async (req, res) => {
 
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-});
+// Add one clearly labelled fictional flight for the group's 4 Dec 2026 test.
+// INSERT IGNORE plus the unique flight_number makes this safe on every restart.
+const startServer = async () => {
+    try {
+        const [seedResult] = await db.query(
+            `INSERT IGNORE INTO flights
+             (flight_number, airline, source, destination,
+              departure_time, arrival_time, total_seats,
+              available_seats, price, status)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'SCHEDULED')`,
+            [
+                'DEMO41226',
+                'SkyBook Demo Air',
+                'Bengaluru',
+                'Delhi',
+                '2026-12-04 09:00:00',
+                '2026-12-04 11:45:00',
+                120,
+                120,
+                5500
+            ]
+        );
+
+        console.log(
+            seedResult.affectedRows
+                ? 'Added demo flight DEMO41226 for 4 Dec 2026.'
+                : 'Demo flight DEMO41226 already exists; no duplicate added.'
+        );
+    } catch (error) {
+        // Keep the API available even if the optional demo-data insert fails.
+        console.error('Demo flight seed failed:', error.message);
+    }
+
+    app.listen(PORT, () => {
+        console.log(`Server running on http://localhost:${PORT}`);
+    });
+};
+
+startServer();
