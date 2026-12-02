@@ -10,9 +10,10 @@
 2. In MySQL Workbench, run `database/schema.sql`.
 3. Open a terminal in `backend` and run `npm install`.
 4. Copy `.env.example` to `.env` inside `backend/`; fill in the local MySQL credentials and a long random JWT secret. Never commit `.env`.
-5. Run `npm run dev` from `backend/`.
-6. Serve `frontend/` with VS Code Live Server.
-7. Open the frontend using the local Live Server URL. The frontend selects localhost API for localhost/127.0.0.1.
+5. Keep `DB_SSL=false` for a typical local MySQL setup.
+6. Run `npm run dev` from `backend/`.
+7. Serve `frontend/` with VS Code Live Server.
+8. Open the frontend using the local Live Server URL. The frontend selects localhost API for localhost/127.0.0.1.
 
 ## Deployment configuration
 
@@ -28,7 +29,8 @@
 - Root directory: `backend`
 - Build command: `npm install`
 - Start command: `npm start`
-- Add environment variables: `PORT` (Render supplies this automatically; do not hard-code it), `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, and `JWT_SECRET`.
+- Add environment variables: `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_SSL`, and `JWT_SECRET`. Render supplies `PORT` automatically.
+- Set `DB_SSL=true` when the hosted database requires TLS; otherwise use the provider's documented connection settings.
 
 **Important:** Render must be able to reach the MySQL server over the network. A MySQL server running only on a developer's laptop is not reachable by Render or other group members. Use a hosted MySQL service and its connection details for a shared public deployment. Do not put database credentials in frontend files or GitHub.
 
