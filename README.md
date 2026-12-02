@@ -3,7 +3,7 @@
 ## Project structure
 - `frontend/`: static HTML, CSS and JavaScript (deploy on Netlify with publish directory `frontend`).
 - `backend/`: Node.js + Express API (deploy as a Render Web Service with root directory `backend`).
-- `database/schema.sql`: creates the MySQL database and tables.
+- `database/schema.sql`: creates the MySQL database and tables for a normal self-managed/local MySQL server.
 
 ## Local setup
 1. Install Node.js and MySQL.
@@ -34,9 +34,16 @@
 
 **Important:** Render must be able to reach the MySQL server over the network. A MySQL server running only on a developer's laptop is not reachable by Render or other group members. Use a hosted MySQL service and its connection details for a shared public deployment. Do not put database credentials in frontend files or GitHub.
 
+### Enzonic hosted MySQL database
+- The provisioned Enzonic database in this project is named `main`; use `DB_NAME=main` on Render (do not use the local database name `flight_reservation` for this hosted instance).
+- Use the Enzonic host, port, and username shown in its connection panel. The port is normally `3306`.
+- Set `DB_SSL=true` because this hosted database requires TLS.
+- Enter the database password only in Render's private environment-variable settings. Never commit or share it.
+- In Enzonic's SQL editor, select the provisioned `main` database and run the hosted-compatible table/sample SQL there. Do not run `CREATE DATABASE` or `USE flight_reservation` against this provisioned database.
+
 ## Create an admin test account
 1. Register a normal test account through the website's Register page.
-2. In the hosted database SQL editor, open and run `database/admin_setup.sql` after replacing the placeholder with that account's email address.
+2. In the Enzonic SQL editor, select the `main` database. Open `database/admin_setup.sql`, replace the email placeholder with that account's exact email address, and run the SQL. The file intentionally contains no `USE flight_reservation` statement.
 3. Log in with the same email and password. The backend reads the role from the database when issuing the JWT; the account should now have admin access.
 4. Keep the admin password private and use a dedicated test account, not a personal account.
 
