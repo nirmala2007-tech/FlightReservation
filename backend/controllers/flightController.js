@@ -32,6 +32,7 @@ const searchFlights = async (req, res) => {
 
         const normalizedSource = normalizeCity(source);
         const normalizedDestination = normalizeCity(destination);
+        console.log('Flight search request:', { source, destination, date, normalizedSource, normalizedDestination });
 
         const [flights] = await db.query(
             `SELECT flight_id, flight_number, airline, source,
@@ -47,6 +48,7 @@ const searchFlights = async (req, res) => {
             [normalizedSource, normalizedDestination, date]
         );
 
+        console.log('Flight search matches:', flights.length);
         res.status(200).json({
             success: true,
             count: flights.length,
