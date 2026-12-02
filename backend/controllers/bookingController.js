@@ -126,7 +126,11 @@ const bookFlight = async (req, res) => {
 
     } catch (error) {
         if (connection) {
-            await connection.rollback();
+            try {
+                await connection.rollback();
+            } catch (rollbackError) {
+                console.error('Booking Rollback Error:', rollbackError);
+            }
         }
 
         console.error('Booking Error:', error);
