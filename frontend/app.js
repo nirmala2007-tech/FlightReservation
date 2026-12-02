@@ -12,8 +12,7 @@ searchForm.addEventListener('submit', async function (event) {
     results.textContent = 'Searching flights...';
 
     try {
-        const url =
-            `http://localhost:5000/api/flights/search?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}&date=${encodeURIComponent(date)}`;
+        const url = `https://flight-reservation-backend-jqmk.onrender.com/api/flights/search?source=${encodeURIComponent(source)}&destination=${encodeURIComponent(destination)}&date=${encodeURIComponent(date)}`;
 
         const response = await fetch(url);
         const data = await response.json();
@@ -52,7 +51,9 @@ searchForm.addEventListener('submit', async function (event) {
             card.append(heading, route, price, seats, bookButton);
             results.appendChild(card);
         });
+
     } catch (error) {
+        console.error('Flight search error:', error);
         results.textContent = 'Unable to connect to server.';
     }
 });
