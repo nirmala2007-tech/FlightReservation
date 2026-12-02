@@ -1,6 +1,23 @@
 
 const db = require('../config/db');
 
+// Normalize common city-name variants to the names used in the flight database.
+const normalizeCity = (value) => {
+    const city = String(value || '').trim().toLowerCase();
+    const aliases = {
+        'bangalore': 'bengaluru',
+        'bengaluru': 'bengaluru',
+        'bombay': 'mumbai',
+        'mumbai': 'mumbai',
+        'madras': 'chennai',
+        'chennai': 'chennai',
+        'calcutta': 'kolkata',
+        'kolkata': 'kolkata'
+    };
+
+    return aliases[city] || city;
+};
+
 // Search Available Flights
 const searchFlights = async (req, res) => {
     try {
@@ -13,18 +30,21 @@ const searchFlights = async (req, res) => {
             });
         }
 
+        const normalizedSource = normalizeCity(source);
+        const normalizedDestination = normalizeCity(destination);
+
         const [flights] = await db.query(
             `SELECT flight_id, flight_number, airline, source,
                     destination, departure_time, arrival_time,
                     available_seats, price
              FROM flights
-             WHERE LOWER(source) = LOWER(?)
-             AND LOWER(destination) = LOWER(?)
+             WHERE LOWER(TRIM(source)) = ?
+             AND LOWER(TRIM(destination)) = ?
              AND DATE(departure_time) = ?
              AND available_seats > 0
              AND status = 'SCHEDULED'
              ORDER BY departure_time ASC`,
-            [source.trim(), destination.trim(), date]
+            [normalizedSource, normalizedDestination, date]
         );
 
         res.status(200).json({
