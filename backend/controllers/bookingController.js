@@ -185,9 +185,10 @@ const getMyBookings = async (req, res) => {
 };
 
 const cancelBooking = async (req, res) => {
-    const connection = await db.getConnection();
+    let connection;
 
     try {
+        connection = await db.getConnection();
         const user_id = req.user.user_id;
         const { booking_reference } = req.params;
 
@@ -254,7 +255,7 @@ const cancelBooking = async (req, res) => {
             message: 'Unable to cancel booking'
         });
     } finally {
-        connection.release();
+        if (connection) connection.release();
     }
 };
 
